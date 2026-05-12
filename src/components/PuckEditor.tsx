@@ -1,25 +1,70 @@
+import AsciiDoctorFactory from "@asciidoctor/core";
 import { useEffect, useState } from "react";
+import { AsciiDocBox } from "./AsciiDocBox";
 import { Puck, type Config } from "@puckeditor/core";
 import "@puckeditor/core/puck.css";
 
 type Components = {
   hero: {
     headline: string;
+    lead: string;
   };
 };
+
+const asciidoctor = AsciiDoctorFactory();
+
+function renderAsciiDoc(value: string): string {
+  try {
+    const result = asciidoctor.convert(value || "", {
+      safe: "safe",
+      doctype: "article",
+    });
+    return typeof result === "string" ? result : String(result);
+  } catch (error) {
+    console.error("AsciiDoc conversion failed", error);
+    return "<pre>Invalid AsciiDoc</pre>";
+  }
+}
 
 const config: Config<Components> = {
   components: {
     hero: {
       fields: {
         headline: { type: "text" }, // You need to redefine the `title` field if we want to retain it
-      },
-    defaultProps: {
-      headline: "Hello, world",
-    },
+        lead: {
+          type: "custom",
 
-      render: ({ headline }) => {
-        return <h1>{headline}</h1>;
+          render: ({
+            value,
+            onChange,
+          }) => {
+            return (
+              <AsciiDocBox
+                value={value ?? ""}
+                onChange={onChange}
+              />
+            );
+          },
+        },
+      },
+      defaultProps: {
+        headline: "Hello, world",
+        lead: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+      },
+
+      render: ({ headline, lead }) => {
+        return (
+          <div>
+            <h1>{headline}</h1>
+            {lead && (
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: renderAsciiDoc(lead),
+                }}
+              />
+            )}
+          </div>
+        );
       },
     },
   },
@@ -41,9 +86,6 @@ const config: Config<Components> = {
     },
   },
 };
-
-export const prerender = false;
-
 
 export default function PuckEditor() {
   const [data, setData] = useState<any | null>(null);
@@ -67,7 +109,7 @@ export default function PuckEditor() {
   }, []);
 
   if (!data) {
-    return <div>Loading editor data…</div>;
+    return <div>Loading editor data...</div>;
   }
 
   return (

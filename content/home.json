@@ -9,15 +9,9 @@
     {
       "type": "hero",
       "props": {
-        "id": "hero-e65c8ad0-6956-47ab-8883-3c69bf341c1a",
-        "headline": "Five"
-      }
-    },
-    {
-      "type": "hero",
-      "props": {
-        "id": "hero-64d118ca-2313-404f-8783-d0e3579a2215",
-        "headline": "Six"
+        "headline": "Test",
+        "lead": "Lorem ipsum dolor sit amet, _consectetur_ adipiscing elit.\n\n= Looking OK \n\n== Where does it stop\n\nHello\n\n* List 1\n* List 1\n* List 1\n\nimage::https://picsum.photos/500/300[Image Lipsum]",
+        "id": "hero-55652195-f2c4-497f-a1dd-987be3dc9753"
       }
     }
   ],
