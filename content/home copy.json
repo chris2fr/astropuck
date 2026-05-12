@@ -1,0 +1,15 @@
+{
+  "root": {
+    "props": {}
+  },
+  "content": [
+    {
+      "type": "hero",
+      "props": {
+        "id": "hero-e994da2f-be31-495d-b10e-4d2b7bb410af",
+        "headline": "Test"
+      }
+    }
+  ],
+  "zones": {}
+}
