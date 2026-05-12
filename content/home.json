@@ -1,13 +1,23 @@
 {
   "root": {
-    "props": {}
+    "props": {
+      "title": "Hello, world",
+      "description": "Lorem ipsum"
+    }
   },
   "content": [
     {
       "type": "hero",
       "props": {
-        "id": "hero-8d362473-c381-4096-a824-0b803f56743d",
-        "headline": "Three"
+        "id": "hero-e65c8ad0-6956-47ab-8883-3c69bf341c1a",
+        "headline": "Five"
+      }
+    },
+    {
+      "type": "hero",
+      "props": {
+        "id": "hero-64d118ca-2313-404f-8783-d0e3579a2215",
+        "headline": "Six"
       }
     }
   ],

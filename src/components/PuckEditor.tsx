@@ -12,14 +12,32 @@ const config: Config<Components> = {
   components: {
     hero: {
       fields: {
-        headline: {
-          type: "text",
-        },
+        headline: { type: "text" }, // You need to redefine the `title` field if we want to retain it
       },
+    defaultProps: {
+      headline: "Hello, world",
+    },
 
       render: ({ headline }) => {
         return <h1>{headline}</h1>;
       },
+    },
+  },
+  root: {
+    fields: {
+      title: { type: "text" },
+      description: { type: "text" },
+    },
+    defaultProps: {
+      title: "Hello, world",
+      description: "Lorem ipsum",
+    },
+    render: ({ children, title, description }) => {
+      return (
+        <div>
+          {children}
+        </div>
+      );
     },
   },
 };
