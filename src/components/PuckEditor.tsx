@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Puck, type Config } from "@puckeditor/core";
 import "@puckeditor/core/puck.css";
 
@@ -27,10 +28,34 @@ export const prerender = false;
 
 
 export default function PuckEditor() {
+  const [data, setData] = useState<any | null>(null);
+
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const response = await fetch("/api/load");
+        if (!response.ok) {
+          throw new Error(`Load failed: ${response.status}`);
+        }
+
+        const json = await response.json();
+        setData(json);
+      } catch (error) {
+        console.error("Failed to load initial data", error);
+      }
+    };
+
+    load();
+  }, []);
+
+  if (!data) {
+    return <div>Loading editor data…</div>;
+  }
+
   return (
     <Puck
       config={config}
-      data={{ content: [] }}
+      data={data}
       onPublish={async (data) => {
         await fetch("/api/save", {
           method: "POST",
